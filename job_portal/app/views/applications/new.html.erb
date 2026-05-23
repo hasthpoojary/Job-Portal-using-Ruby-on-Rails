@@ -1,0 +1,30 @@
+<% content_for :title, "Apply to #{@job.title}" %>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card p-4">
+      <div class="card-body">
+        <h1 class="h3 mb-3">Apply to <%= @job.title %></h1>
+        <p class="text-muted mb-4"><%= @job.company %> • <%= @job.location %></p>
+
+        <%= render "devise/shared/error_messages", resource: @application %>
+
+        <%= form_with model: [@job, @application], local: true, html: { multipart: true } do |form| %>
+          <div class="mb-3">
+            <%= form.label :cover_letter, class: "form-label" %>
+            <%= form.text_area :cover_letter, rows: 10, class: "form-control", placeholder: "Tell the employer why you are a strong fit" %>
+          </div>
+
+          <div class="mb-3">
+            <%= form.label :resume, class: "form-label" %>
+            <%= form.file_field :resume, class: "form-control", accept: ".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" %>
+            <div class="form-text">Upload a PDF, DOC, or DOCX file up to 5 MB.</div>
+          </div>
+
+          <%= form.submit "Submit application", class: "btn btn-primary" %>
+          <%= link_to "Back to job", job_path(@job), class: "btn btn-outline-secondary ms-2" %>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>

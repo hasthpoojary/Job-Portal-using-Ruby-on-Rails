@@ -1,0 +1,42 @@
+<% content_for :title, "Admin Dashboard" %>
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">Admin Dashboard</h1>
+  <p class="text-muted mb-0">Overview of users, jobs, and applications across the portal.</p>
+</div>
+
+<div class="row g-4 mb-4">
+  <div class="col-md-4"><div class="card"><div class="card-body"><p class="text-muted mb-1">Total Users</p><h2 class="display-6 mb-0"><%= @total_users %></h2></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><p class="text-muted mb-1">Employers</p><h2 class="display-6 mb-0"><%= @total_employers %></h2></div></div></div>
+  <div class="col-md-4"><div class="card"><div class="card-body"><p class="text-muted mb-1">Candidates</p><h2 class="display-6 mb-0"><%= @total_candidates %></h2></div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><p class="text-muted mb-1">Jobs</p><h2 class="display-6 mb-0"><%= @total_jobs %></h2></div></div></div>
+  <div class="col-md-6"><div class="card"><div class="card-body"><p class="text-muted mb-1">Applications</p><h2 class="display-6 mb-0"><%= @total_applications %></h2></div></div></div>
+</div>
+
+<div class="card">
+  <div class="card-body table-responsive">
+    <h2 class="h5 mb-3">Recent Activity</h2>
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Job</th>
+          <th>Company</th>
+          <th>Status</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @recent_applications.each do |application| %>
+          <tr>
+            <td><%= application.user.name %></td>
+            <td><%= application.job.title %></td>
+            <td><%= application.job.company %></td>
+            <td><span class="badge <%= application_status_badge_class(application.status) %>"><%= application.status.titleize %></span></td>
+            <td><%= l(application.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

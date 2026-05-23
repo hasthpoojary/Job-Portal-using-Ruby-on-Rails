@@ -1,0 +1,44 @@
+<% content_for :title, @job.title %>
+
+<div class="card mb-4">
+  <div class="card-body p-4 p-md-5">
+    <div class="d-flex flex-column flex-md-row justify-content-between gap-3 mb-4">
+      <div>
+        <span class="badge <%= job_status_badge_class(@job.status) %> mb-2"><%= @job.status.titleize %></span>
+        <h1 class="display-6 fw-bold mb-2"><%= @job.title %></h1>
+        <p class="text-muted mb-0"><%= @job.company %> • <%= @job.location %></p>
+      </div>
+      <div class="text-md-end">
+        <p class="mb-1"><strong>Type:</strong> <%= @job.job_type.to_s.titleize %></p>
+        <p class="mb-1"><strong>Salary:</strong> <%= @job.salary.presence || "Not specified" %></p>
+        <% if @applicant_count.present? %>
+          <p class="mb-0"><strong>Applicants:</strong> <%= @applicant_count %></p>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="mb-4">
+      <h2 class="h5">Job description</h2>
+      <p class="mb-0 text-secondary"><%= simple_format(@job.description) %></p>
+    </div>
+
+    <div class="d-flex flex-wrap gap-2">
+      <% if user_signed_in? && current_user.candidate? %>
+        <% if @application&.persisted? %>
+          <span class="badge bg-success p-2">Application submitted</span>
+        <% else %>
+          <%= link_to "Apply Now", new_job_application_path(@job), class: "btn btn-primary" %>
+        <% end %>
+      <% elsif user_signed_in? %>
+        <span class="text-muted">Only candidates can apply.</span>
+      <% else %>
+        <%= link_to "Login to Apply", new_user_session_path, class: "btn btn-primary" %>
+      <% end %>
+
+      <% if user_signed_in? && (current_user.admin? || @job.user_id == current_user.id) %>
+        <%= link_to "Edit Job", edit_job_path(@job), class: "btn btn-outline-primary" %>
+        <%= link_to "View Applications", job_applications_path(@job), class: "btn btn-outline-secondary" %>
+      <% end %>
+    </div>
+  </div>
+</div>

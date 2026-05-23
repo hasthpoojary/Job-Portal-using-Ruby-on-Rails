@@ -1,0 +1,12 @@
+<% content_for :title, "Application" %>
+
+<div class="card p-4">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Application Details</h1>
+    <p><strong>Candidate:</strong> <%= @application.user.name %></p>
+    <p><strong>Job:</strong> <%= @application.job.title %></p>
+    <p><strong>Status:</strong> <span class="badge <%= application_status_badge_class(@application.status) %>"><%= @application.status.titleize %></span></p>
+    <div class="mb-3"><%= simple_format(@application.cover_letter) %></div>
+    <%= link_to "Back", admin_applications_path, class: "btn btn-outline-secondary" %>
+  </div>
+</div>

@@ -1,0 +1,37 @@
+<% content_for :title, "My Applications" %>
+
+<div class="mb-4">
+  <h1 class="h3 mb-1">My Applications</h1>
+  <p class="text-muted mb-0">Review the roles you have applied for.</p>
+</div>
+
+<div class="card">
+  <div class="card-body table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Job</th>
+          <th>Company</th>
+          <th>Status</th>
+          <th>Resume</th>
+          <th>Submitted</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @applications.each do |application| %>
+          <tr>
+            <td><%= application.job.title %></td>
+            <td><%= application.job.company %></td>
+            <td><span class="badge <%= application_status_badge_class(application.status) %>"><%= application.status.titleize %></span></td>
+            <td>
+              <% if application.resume.attached? %>
+                <%= link_to application.resume_name, rails_blob_path(application.resume, disposition: "attachment"), class: "btn btn-sm btn-outline-primary" %>
+              <% end %>
+            </td>
+            <td><%= l(application.created_at, format: :short) %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

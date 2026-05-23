@@ -1,0 +1,73 @@
+<%= form_with model: job, local: true do |form| %>
+  <% if job.errors.any? %>
+    <div class="alert alert-danger">
+      <h5 class="alert-heading">Please fix the following errors:</h5>
+      <ul class="mb-0">
+        <% job.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <% if local_assigns[:show_user_field] %>
+    <div class="mb-3">
+      <%= form.label :user_id, "Employer", class: "form-label" %>
+      <%= form.collection_select :user_id, User.employer.order(:name), :id, :name, { include_blank: "Select employer" }, class: "form-select" %>
+    </div>
+  <% end %>
+
+  <div class="row g-3">
+    <div class="col-md-8">
+      <div class="mb-3">
+        <%= form.label :title, class: "form-label" %>
+        <%= form.text_field :title, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="mb-3">
+        <%= form.label :job_type, class: "form-label" %>
+        <%= form.select :job_type, options_for_select(Job::JOB_TYPES.map { |type| [type.titleize, type] }, job.job_type), { include_blank: "Select type" }, class: "form-select" %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :company, class: "form-label" %>
+        <%= form.text_field :company, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :location, class: "form-label" %>
+        <%= form.text_field :location, class: "form-control" %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :salary, class: "form-label" %>
+        <%= form.text_field :salary, class: "form-control", placeholder: "e.g. $80k - $95k" %>
+      </div>
+    </div>
+
+    <div class="col-md-6">
+      <div class="mb-3">
+        <%= form.label :status, class: "form-label" %>
+        <%= form.select :status, options_for_select(Job::STATUSES.map { |status| [status.titleize, status] }, job.status || "open"), {}, class: "form-select" %>
+      </div>
+    </div>
+
+    <div class="col-12">
+      <div class="mb-3">
+        <%= form.label :description, class: "form-label" %>
+        <%= form.text_area :description, rows: 8, class: "form-control" %>
+      </div>
+    </div>
+  </div>
+
+  <%= form.submit class: "btn btn-primary" %>
+  <%= link_to "Cancel", (local_assigns[:cancel_path] || jobs_path), class: "btn btn-outline-secondary ms-2" %>
+<% end %>

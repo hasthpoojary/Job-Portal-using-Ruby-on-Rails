@@ -1,0 +1,51 @@
+<% content_for :title, "Manage Applications" %>
+
+<div class="mb-4">
+  <div class="d-flex justify-content-between align-items-center gap-3">
+    <div>
+      <h1 class="h3 mb-1">Manage Applications</h1>
+      <p class="text-muted mb-0">Review and update every application in the system.</p>
+    </div>
+    <%= link_to "New Application", new_admin_application_path, class: "btn btn-primary" %>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-body table-responsive">
+    <table class="table align-middle mb-0">
+      <thead>
+        <tr>
+          <th>Candidate</th>
+          <th>Job</th>
+          <th>Company</th>
+          <th>Status</th>
+          <th>Resume</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @applications.each do |application| %>
+          <tr>
+            <td><%= application.user.name %></td>
+            <td><%= application.job.title %></td>
+            <td><%= application.job.company %></td>
+            <td><span class="badge <%= application_status_badge_class(application.status) %>"><%= application.status.titleize %></span></td>
+            <td>
+              <% if application.resume.attached? %>
+                <%= link_to application.resume_name, rails_blob_path(application.resume, disposition: "attachment"), class: "btn btn-sm btn-outline-primary" %>
+              <% end %>
+            </td>
+            <td class="text-end">
+              <%= form_with model: [:admin, application], local: true do |form| %>
+                <div class="d-inline-flex gap-2">
+                  <%= form.select :status, options_for_select(Application::STATUSES.map { |status| [status.titleize, status] }, application.status), {}, class: "form-select form-select-sm" %>
+                  <%= form.submit "Save", class: "btn btn-sm btn-primary" %>
+                </div>
+              <% end %>
+            </td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

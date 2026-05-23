@@ -1,0 +1,8 @@
+<% content_for :title, "Edit Job" %>
+
+<div class="card p-4">
+  <div class="card-body">
+    <h1 class="h3 mb-3">Edit Job</h1>
+    <%= render "form", job: @job, cancel_path: admin_job_path(@job) %>
+  </div>
+</div>
