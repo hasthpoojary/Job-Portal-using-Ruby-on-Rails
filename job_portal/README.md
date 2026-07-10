@@ -4,12 +4,12 @@ A Rails job portal with three roles: admin, employer, and candidate.
 
 ## Features
 
-- Devise authentication with role-based registration
-- Pundit authorization for jobs, applications, and admin screens
-- PostgreSQL-backed data model for users, jobs, and applications
-- Active Storage resume uploads with PDF/DOC/DOCX validation
-- Bootstrap 5 UI with public job search and role dashboards
-- Paginated job listings with search and filters
+- Devise authentication with role-based registration.
+- Pundit authorization for jobs, applications, and admin screens.
+- PostgreSQL-backed data model for users, jobs, and applications.
+- Active Storage resume uploads with PDF/DOC/DOCX validation.
+- Bootstrap 5 UI with public job search and role dashboards.
+- Paginated job listings with search and filters.
 
 ## Setup
 
