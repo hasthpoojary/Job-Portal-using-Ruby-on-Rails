@@ -18,13 +18,13 @@ A Rails job portal with three roles: admin, employer, and candidate.
 	```bash
 	cp .env.example .env
 	```
-
+************************************
 2. Install gems:
 
 	```bash
 	bundle install
 	```
-
+******************************
 3. Create and migrate the database:
 
 	```bash
